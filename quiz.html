@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Test your understanding of cybersecurity and web security with a timed quiz.">
+  <title>Cybersecurity Quiz | IT 3203</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <!-- The navigation is consistent on every page. -->
+  <header>
+    <h1>Cybersecurity &amp; Web Security</h1>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="fundamentals.html">Fundamentals</a>
+      <a href="web-security.html">Web Security</a>
+      <a href="concepts.html">Key Concepts</a>
+      <a href="resources.html">Resources</a>
+      <a href="quiz.html" class="active" aria-current="page">Quiz</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="quiz-intro">
+      <span class="eyebrow">Self-assessment · Milestone #2</span>
+      <h2>Cybersecurity Knowledge Check</h2>
+      <p>Test what you've learned from the Fundamentals, Web Security, and Key Concepts pages. There are ten questions worth one point each.</p>
+      <div class="quiz-meta"><span>10 questions</span><span>10-minute limit</span><span>7/10 to pass</span></div>
+    </section>
+
+    <div class="quiz-layout">
+      <section class="quiz-main" aria-labelledby="quiz-heading">
+        <h2 id="quiz-heading">Your quiz</h2>
+        <div id="results" class="results" hidden tabindex="-1" aria-live="polite"></div>
+
+        <!-- No native required attributes: skipped answers count as incorrect. -->
+        <form id="quiz-form" novalidate>
+          <fieldset class="question" data-question="q1">
+            <legend><span class="question-number">01</span> Which part of the CIA triad focuses on keeping information private?</legend>
+            <label class="answer-option"><input type="radio" name="q1" value="availability"> Availability</label>
+            <label class="answer-option"><input type="radio" name="q1" value="confidentiality"> Confidentiality</label>
+            <label class="answer-option"><input type="radio" name="q1" value="integrity"> Integrity</label>
+          </fieldset>
+          <fieldset class="question" data-question="q2">
+            <legend><span class="question-number">02</span> Fill in the blank: Verifying who a user claims to be is called ______.</legend>
+            <label for="q2" class="input-label">Your answer</label>
+            <input id="q2" name="q2" type="text" autocomplete="off" placeholder="Enter the security term">
+          </fieldset>
+          <fieldset class="question" data-question="q3">
+            <legend><span class="question-number">03</span> What is the recommended defense against SQL injection?</legend>
+            <label class="answer-option"><input type="radio" name="q3" value="long-passwords"> Longer passwords only</label>
+            <label class="answer-option"><input type="radio" name="q3" value="parameterized"> Parameterized queries</label>
+            <label class="answer-option"><input type="radio" name="q3" value="hide-form"> Hiding the login form</label>
+          </fieldset>
+          <fieldset class="question" data-question="q4">
+            <legend><span class="question-number">04</span> Select <strong>all</strong> practices that help secure a web application.</legend>
+            <p class="question-hint">More than one answer is correct. Select every correct choice.</p>
+            <label class="answer-option"><input type="checkbox" name="q4" value="update"> Update dependencies regularly</label>
+            <label class="answer-option"><input type="checkbox" name="q4" value="parameterized"> Use parameterized database queries</label>
+            <label class="answer-option"><input type="checkbox" name="q4" value="trust"> Trust all user input automatically</label>
+            <label class="answer-option"><input type="checkbox" name="q4" value="server-access"> Check authorization on the server</label>
+          </fieldset>
+          <fieldset class="question" data-question="q5">
+            <legend><span class="question-number">05</span> Fill in the blank: Giving users only the access they need is the principle of least ______.</legend>
+            <label for="q5" class="input-label">Your answer</label>
+            <input id="q5" name="q5" type="text" autocomplete="off" placeholder="Enter one word">
+          </fieldset>
+          <fieldset class="question" data-question="q6">
+            <legend><span class="question-number">06</span> Which attack attempts to run unwanted scripts in another user's browser?</legend>
+            <label class="answer-option"><input type="radio" name="q6" value="xss"> Cross-site scripting (XSS)</label>
+            <label class="answer-option"><input type="radio" name="q6" value="dos"> Denial of service</label>
+            <label class="answer-option"><input type="radio" name="q6" value="phishing"> Phishing</label>
+          </fieldset>
+          <fieldset class="question" data-question="q7">
+            <legend><span class="question-number">07</span> What does authorization decide?</legend>
+            <label class="answer-option"><input type="radio" name="q7" value="identity"> Whether a person is who they claim to be</label>
+            <label class="answer-option"><input type="radio" name="q7" value="permissions"> Which resources and actions a user may access</label>
+            <label class="answer-option"><input type="radio" name="q7" value="encryption"> Which encryption key is strongest</label>
+          </fieldset>
+          <fieldset class="question" data-question="q8">
+            <legend><span class="question-number">08</span> Which of the following is a common social-engineering threat?</legend>
+            <label for="q8" class="input-label">Choose one answer</label>
+            <select name="q8" id="q8">
+              <option value="">Choose an option</option>
+              <option value="phishing">Phishing emails</option>
+              <option value="backup">Scheduled backups</option>
+              <option value="encryption">Encryption at rest</option>
+            </select>
+          </fieldset>
+          <fieldset class="question" data-question="q9">
+            <legend><span class="question-number">09</span> Select <strong>all</strong> controls that help support availability.</legend>
+            <p class="question-hint">More than one answer is correct.</p>
+            <label class="answer-option"><input type="checkbox" name="q9" value="backups"> Backups</label>
+            <label class="answer-option"><input type="checkbox" name="q9" value="redundancy"> Redundancy</label>
+            <label class="answer-option"><input type="checkbox" name="q9" value="response"> Incident response planning</label>
+            <label class="answer-option"><input type="checkbox" name="q9" value="disable"> Permanently disabling all access</label>
+          </fieldset>
+          <fieldset class="question" data-question="q10">
+            <legend><span class="question-number">10</span> What is multi-factor authentication (MFA)?</legend>
+            <label class="answer-option"><input type="radio" name="q10" value="two-passwords"> Entering the same password twice</label>
+            <label class="answer-option"><input type="radio" name="q10" value="distinct-factors"> Using more than one distinct type of identity evidence</label>
+            <label class="answer-option"><input type="radio" name="q10" value="username-only"> Signing in using a username only</label>
+          </fieldset>
+          <div class="quiz-actions">
+            <button class="primary-button" type="submit" id="submit-quiz">Submit quiz</button>
+            <button class="secondary-button" type="button" id="reset-quiz">Retake / reset quiz</button>
+          </div>
+        </form>
+      </section>
+      <aside class="quiz-sidebar" aria-label="Quiz status">
+        <div class="card sticky-status">
+          <h2>Quiz status</h2>
+          <p class="status-caption">Time remaining</p>
+          <p id="timer" class="timer" role="timer" aria-live="off">10:00</p>
+          <div class="progress-track" aria-hidden="true"><div id="progress-bar" class="progress-fill"></div></div>
+          <p id="progress-text" class="status-caption">0 of 10 answered</p>
+          <p class="small-note">The timer begins when this page loads. Unanswered questions earn zero points. Your answers are submitted automatically when the ten-minute limit is reached.</p>
+        </div>
+      </aside>
+    </div>
+    <p class="small-note">Study first: <a href="fundamentals.html">Fundamentals</a>, <a href="web-security.html">Web Security</a>, and <a href="concepts.html">Key Concepts</a>.</p>
+  </main>
+  <footer>Educational class project for <a href="https://ksuweb.github.io/IT3203/">KSU IT 3203 Web Development</a>. Created by Hafiz Lemboye.</footer>
+</body>
+</html>
