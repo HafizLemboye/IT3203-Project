@@ -33,3 +33,42 @@ nav a:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,sel
 .review-item{border-left:5px solid;border-radius:5px;padding:12px 16px;margin:12px 0;background:#f5f8fb}
 .review-item h4{margin:0 0 7px}.review-item p{margin:6px 0}.review-correct{border-color:var(--success)}.review-incorrect{border-color:var(--danger)}
 @media(max-width:760px){.quiz-layout{grid-template-columns:1fr}.quiz-sidebar{grid-row:1}.sticky-status{position:static}.quiz-intro{padding:23px}.question{padding:16px}.results{padding:16px}}
+
+/* Milestone #3: fluid layout, readable content and touch-friendly controls.
+   Desktop is the baseline; tablet and phone breakpoints respond to viewport width. */
+main { width: min(100%, 1080px); }
+header h1 { font-size: clamp(1.35rem, 3vw, 1.65rem); }
+nav a { display: flex; align-items: center; justify-content: center; min-height: 44px; }
+.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid > *, .quiz-layout > * { min-width: 0; }
+p, li, td, th, legend, a { overflow-wrap: anywhere; }
+figure img { display: block; max-width: 100%; height: auto; }
+.table-scroll { max-width: 100%; overflow-x: auto; border-radius: 8px; }
+.table-scroll table { min-width: 520px; margin: 0; }
+.table-scroll:focus-visible { outline: 3px solid #176b9a; outline-offset: 3px; }
+.answer-option { min-height: 48px; align-items: center; }
+.answer-option input { width: 20px; height: 20px; margin: 0; }
+.question input[type=text], .question select, .quiz-actions button { min-height: 48px; font-size: 1rem; }
+.skip-link { position: absolute; left: 12px; top: -100px; background: white; padding: 12px; z-index: 5; }
+.skip-link:focus { top: 12px; }
+/* Tablet: two cards per row and a wrapping menu. */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main { margin: 20px auto; }
+}
+/* Phone: one-column content, two-column navigation and larger tap targets. */
+@media (max-width: 600px) {
+  header { padding: 16px; }
+  nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  nav a { font-size: 1rem; padding: 10px 6px; }
+  .grid, .quiz-layout { grid-template-columns: minmax(0, 1fr); }
+  .card, .question, .hero, .quiz-intro { padding: 16px; }
+  .hero h2 { font-size: 1.65rem; }
+  .quiz-actions { flex-direction: column; }
+  .quiz-actions button { width: 100%; }
+  .timer { font-size: 2rem; }
+  footer { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
